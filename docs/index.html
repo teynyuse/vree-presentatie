@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#192440">
 <title>Vree — Wanneer ben jij werkelijk vrij?</title>
 <meta name="description" content="Van een vrije datum naar een haalbare ontmoeting. Het afstudeeronderzoek en productconcept van Vree.">
-<link rel="stylesheet" href="css/presentation.css"><script defer src="js/presentation-data.js"></script><script defer src="js/presentation.js"></script>
+<link rel="stylesheet" href="css/presentation.css"><link rel="stylesheet" href="css/remote.css"><script defer src="js/presentation-data.js"></script><script defer src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script defer src="js/presentation.js"></script>
 </head>
 <body>
 <a class="skip" href="#verhaal">Naar de presentatie</a>
@@ -34,5 +34,15 @@
 <section id="vervolg" data-chapter="Vervolg" class="section mist closing-section"><div class="section-inner"><div class="shape rings" aria-hidden="true"><i></i><i></i><i></i></div><div class="split"><div><h2 class="reveal">Helpt Vree<br> <em>bij een echte afspraak?</em></h2><div class="test-questions reveal"><p>Begrijpen mensen wat het doet?</p><p>Welke informatie willen ze delen?</p><p>Komen ze tot een duidelijk plan?</p><p>Is het de extra moeite waard?</p></div><p class="lead reveal">Dat test ik met jongvolwassenen<br> en bestaande vriendengroepen.</p></div><div class="closing-images"><figure class="photo reveal tilt-left"><img src="assets/images/JFrk52H2VangMF4CotW58T.jpg" alt="Een moment met de vriendengroep uit Friends" loading="lazy"></figure><figure class="photo reveal tilt-right"><img src="assets/images/file83bfn9vo5lw7irkvkyj.jpg" alt="Een moment met de vriendengroep uit Friends" loading="lazy"></figure></div></div></div></section>
 </main>
 
-<footer class="controls"><div class="progress-track" tabindex="0" role="button" aria-label="Presentatiebediening tonen"><div id="progress"></div></div><div class="control-inner"><span id="chapter" hidden>Aanleiding</span><button id="menuButton" aria-expanded="false" aria-controls="contents"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Inhoud</button><div class="tools"><button id="fullscreen" title="Volledig scherm (F)">Volledig scherm</button></div><nav aria-label="Sectienavigatie"><button id="prev" disabled>Vorige</button><span id="counter" aria-live="polite">01 / 20</span><button id="next">Volgende</button></nav></div></footer>
+<footer class="controls"><div class="progress-track" tabindex="0" role="button" aria-label="Presentatiebediening tonen"><div id="progress"></div></div><div class="control-inner"><span id="chapter" hidden>Aanleiding</span><button id="menuButton" aria-expanded="false" aria-controls="contents"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Inhoud</button><div class="tools"><button id="remoteButton" type="button">Koppel gsm</button><button id="fullscreen" title="Volledig scherm (F)">Volledig scherm</button></div><nav aria-label="Sectienavigatie"><button id="prev" disabled>Vorige</button><span id="counter" aria-live="polite">01 / 20</span><button id="next">Volgende</button></nav></div></footer>
+<dialog id="remoteDialog" class="remote-dialog" aria-labelledby="remoteTitle">
+ <div class="remote-dialog-inner">
+  <h2 id="remoteTitle">Bedien met je gsm</h2>
+  <p>Scan de code met je gsm-camera. De spreektekst opent op de dia die nu op het scherm staat. Iedereen met deze tijdelijke link kan de dia’s bedienen.</p>
+  <div id="remoteQr" aria-label="Koppelcode"></div>
+  <code id="remoteUrl"></code>
+  <p id="remoteStatus" role="status">Verbinding wordt klaargezet…</p>
+  <div class="remote-actions"><button id="remoteCopy" type="button">Kopieer link</button><button id="remoteClose" type="button">Sluiten</button><button id="remoteDisconnect" type="button">Verbinding stoppen</button></div>
+ </div>
+</dialog>
 </body></html>

@@ -4,7 +4,9 @@ const prev = document.querySelector('#prev'), next = document.querySelector('#ne
 const counter = document.querySelector('#counter'), progress = document.querySelector('#progress');
 const contents = document.querySelector('#contents'), menuButton = document.querySelector('#menuButton');
 const sync = 'BroadcastChannel' in window ? new BroadcastChannel('vree-presentation') : null;
-function publishState(){const state={index:current,id:sections[current].id,title:titles[current],time:Date.now()};try{localStorage.setItem('vree-active-slide',JSON.stringify(state));}catch{}sync?.postMessage({type:'slide',state});}
+const remoteConnections = new Set();
+function makeSlideState(){return {index:current,id:sections[current].id,title:titles[current],time:Date.now()};}
+function publishState(){const state=makeSlideState();try{localStorage.setItem('vree-active-slide',JSON.stringify(state));}catch{}sync?.postMessage({type:'slide',state});remoteConnections.forEach(conn=>{if(conn.open)conn.send({type:'slide',state});});}
 sync?.addEventListener('message',e=>{if(e.data.type==='request-state')publishState();if(e.data.type==='navigate' && Number.isInteger(e.data.index))go(e.data.index);});
 window.addEventListener('storage',e=>{if(e.key==='vree-navigation' && e.newValue){try{go(JSON.parse(e.newValue).index);}catch{}}});
 let current = 0, ticking = false, navigationTarget = null;
@@ -95,6 +97,50 @@ document.addEventListener('pointerdown',e=>{if(!contents.hidden&&!contents.conta
 window.addEventListener('wheel',()=>{navigationTarget=null;},{passive:true});
 window.addEventListener('touchstart',()=>{navigationTarget=null;},{passive:true});
 
+const remoteButton=document.querySelector('#remoteButton');
+const remoteDialog=document.querySelector('#remoteDialog');
+const remoteStatus=document.querySelector('#remoteStatus');
+const remoteQr=document.querySelector('#remoteQr');
+const remoteUrl=document.querySelector('#remoteUrl');
+let remotePeer=null;
+function sendRemoteState(conn){if(conn?.open)conn.send({type:'slide',state:makeSlideState()});}
+function startRemote(){
+ if(remotePeer)return;
+ if(!window.Peer){remoteStatus.textContent='De verbindingsbibliotheek kon niet laden. Controleer je internet en probeer opnieuw.';return;}
+ remoteStatus.textContent='Verbinding wordt klaargezet…';
+ remotePeer=new Peer();
+ remotePeer.on('open',id=>{
+  const link=new URL('spraak/',location.href);link.searchParams.set('host',id);
+  remoteUrl.textContent=link.href;
+  remoteQr.replaceChildren();
+  if(window.QRCode)new QRCode(remoteQr,{text:link.href,width:190,height:190,correctLevel:QRCode.CorrectLevel.M});
+  else remoteQr.textContent='Gebruik de link hieronder.';
+  remoteStatus.textContent='Scan de code met je gsm-camera.';
+ });
+ remotePeer.on('connection',conn=>{
+  remoteConnections.add(conn);
+  conn.on('open',()=>{remoteStatus.textContent='Gsm verbonden';sendRemoteState(conn);});
+  conn.on('data',message=>{
+   if(message?.type==='navigate'&&Number.isInteger(message.index))go(message.index);
+   if(message?.type==='request-state')sendRemoteState(conn);
+  });
+  const heartbeat=setInterval(()=>{if(conn.open)conn.send({type:'heartbeat',time:Date.now()});else clearInterval(heartbeat);},15000);
+  const remove=()=>{remoteConnections.delete(conn);remoteStatus.textContent=remoteConnections.size?'Gsm verbonden':'Wacht op je gsm…';};
+  conn.on('close',remove);conn.on('error',remove);
+ });
+ remotePeer.on('error',error=>{remoteStatus.textContent=error.type==='unavailable-id'?'Verbindingscode al in gebruik. Sluit en probeer opnieuw.':'Verbinding mislukt. Controleer internet en probeer opnieuw.';});
+}
+remoteButton.addEventListener('click',()=>{remoteDialog.showModal();startRemote();});
+document.querySelector('#remoteClose').addEventListener('click',()=>remoteDialog.close());
+document.querySelector('#remoteCopy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(remoteUrl.textContent);remoteStatus.textContent='Link gekopieerd. Open die op je gsm.';}
+ catch{remoteStatus.textContent='Kopieer de link hierboven en open die op je gsm.';}
+});
+document.querySelector('#remoteDisconnect').addEventListener('click',()=>{
+ remoteConnections.forEach(conn=>conn.close());remoteConnections.clear();remotePeer?.destroy();remotePeer=null;remoteQr.replaceChildren();remoteUrl.textContent='';remoteStatus.textContent='Verbinding gestopt.';
+});
+remoteDialog.addEventListener('click',event=>{if(event.target===remoteDialog)remoteDialog.close();});
+window.addEventListener('beforeunload',()=>remotePeer?.destroy());
 const progressHandle=document.querySelector('.progress-track');
 progressHandle.addEventListener('click',()=>document.querySelector('#menuButton').focus());
 progressHandle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('#menuButton').focus();}});

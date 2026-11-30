@@ -1,0 +1,14 @@
+.remote-dialog{width:min(480px,calc(100vw - 32px));max-width:none;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 24px 80px #10192f55}
+.remote-dialog::backdrop{background:#10192f99;backdrop-filter:blur(3px)}
+.remote-dialog-inner{padding:28px;text-align:center}
+.remote-dialog h2{font-size:1.65rem;margin:0 0 8px;letter-spacing:-.04em}
+.remote-dialog p{color:var(--muted);font-size:.92rem;line-height:1.55}
+#remoteQr{display:grid;place-items:center;width:216px;height:216px;margin:18px auto;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#remoteQr img,#remoteQr canvas{max-width:100%;height:auto!important}
+#remoteUrl{display:block;max-width:100%;overflow-wrap:anywhere;font-size:.7rem;color:var(--muted)}
+#remoteStatus{min-height:1.5em;color:var(--blue);font-weight:600}
+.remote-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.remote-actions button{background:var(--navy);color:#fff;padding:10px 14px;border-radius:7px;font-size:.82rem}
+.remote-actions #remoteDisconnect{background:#e8edf6;color:var(--navy)}
+#remoteButton{background:#e8edf6;color:var(--navy);padding:10px 13px;border-radius:6px}
+@media(max-width:750px){#remoteButton{font-size:.72rem;padding:9px 8px}.remote-dialog-inner{padding:22px 18px}}

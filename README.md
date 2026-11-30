@@ -29,6 +29,16 @@ Open beide pagina’s in dezelfde browser. De spreekpagina bedient de actieve sl
 
 De site wordt automatisch vanuit `docs/` op GitHub Pages gepubliceerd bij elke push naar `main`. Dezelfde repository kan ook rechtstreeks op Vercel worden geïmporteerd; `vercel.json` wijst daar eveneens naar `docs/`.
 
+## Bedienen met je gsm
+
+1. Open de presentatie op je laptop.
+2. Toon de onderste bedieningsbalk en kies **Koppel gsm**.
+3. Scan de code met je gsm-camera. De spreekpagina opent op de huidige dia.
+4. Gebruik **Vorige** en **Volgende** op je gsm om de presentatie op je laptop te bedienen. De spreektekst volgt de actieve dia.
+5. Kies op de laptop **Verbinding stoppen** wanneer je klaar bent.
+
+De gsm en laptop kunnen op verschillende netwerken zitten. De koppeling gebruikt PeerJS voor het vinden van elkaar en een versleutelde WebRTC-verbinding voor de bediening. PeerJS gebruikt daarvoor zijn gratis signaalserver; de dia-bediening loopt daarna rechtstreeks tussen beide apparaten. De QR-link werkt alleen zolang de presentatie op de laptop open is.
+
 ## Inhoud
 
 De presentatie bevat twintig secties: aanleiding, onderzoeksvraag, deskresearch, deelnemers, aanpak, bevindingen, probleem, productdefinitie, doelgroep, werking, voorbeeld, meerwaarde en volgende test.
