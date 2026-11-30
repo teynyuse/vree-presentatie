@@ -113,6 +113,7 @@
 .section.visible .brand-symbol{animation:brand-float 9s ease-in-out -4.5s infinite}
 .product-intro .product-jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
 .product-intro .product-jobs article{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;min-height:138px;padding:22px;border-radius:14px;background:#f8f8fc;color:#192440;box-shadow:0 16px 36px #0b112622;transition:translate .3s ease,box-shadow .3s ease}
+.product-intro .product-jobs article>span{border:0;padding:0}
 .product-intro .product-jobs article:nth-child(2){background:#dcd9f2}
 .product-intro .product-jobs article:nth-child(3){background:#ffe4d7}
 .product-job-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#dcd9f2}
