@@ -44,13 +44,17 @@
 .research-question .topic-list p:nth-child(2){transform:translateX(22px);background:linear-gradient(110deg,#718bd51c,#ffffff04)}
 .research-question .topic-list p:nth-child(3){transform:translateX(44px)}
 .research-question .topic-list p:hover{transform:translateX(0);border-color:#aebff577;background:linear-gradient(110deg,#718bd526,#ffffff08)}
-.deskresearch .split{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:5vw}
-.deskresearch .research-evidence{grid-template-columns:1fr 1fr;gap:24px;margin:0 0 25px}
-.deskresearch .research-evidence article{padding:18px 18px 0 0;border-left:0;border-top:2px solid #a8b7dc}
-.deskresearch .research-evidence h3{font-size:1.05rem}
-.deskresearch .research-evidence p{font-size:.92rem;line-height:1.55}
-.deskresearch .lead{font-size:1.1rem;line-height:1.55}
-.deskresearch .research-photo{width:100%;aspect-ratio:1.15;max-height:56svh;align-self:center;border-radius:44% 44% 12px 12px}
+.deskresearch .split{grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);gap:7vw}
+.deskresearch .split>div{max-width:940px}
+.deskresearch h2{font-size:clamp(3rem,3.7vw,5rem);line-height:1.12;margin-bottom:44px}
+.deskresearch .research-evidence{grid-template-columns:1fr 1fr;gap:32px;margin:0 0 42px;max-width:none}
+.deskresearch .research-evidence article{min-height:190px;padding:26px 24px;border:1px solid #cbd5e6;border-top:3px solid #91a7da;border-radius:12px;background:#fff;box-shadow:0 14px 32px #1924400a;transition:transform .35s ease,box-shadow .35s ease}
+.deskresearch .research-evidence article:nth-child(2){transform:translateY(22px);border-top-color:var(--blue)}
+.deskresearch .research-evidence article:hover{transform:translateY(-5px);box-shadow:0 20px 40px #19244015}
+.deskresearch .research-evidence h3{font-size:1.1rem;margin-bottom:14px}
+.deskresearch .research-evidence p{max-width:34ch;font-size:.98rem;line-height:1.7}
+.deskresearch .lead{max-width:660px;margin-top:8px;padding:20px 24px;border-left:3px solid var(--blue);border-radius:0 12px 12px 0;background:#e9eef8;font-size:1.1rem;line-height:1.7}
+.deskresearch .research-photo{width:100%;aspect-ratio:1.08;max-height:62svh;align-self:center;border-radius:44% 44% 12px 12px}
 .participants .participant-group>h3{min-height:3.2em;display:flex;align-items:center;margin-bottom:23px;padding-bottom:16px;border-bottom:1px solid #ccd5e5}
 .participants .participant-group.comparison>h3{color:var(--blue)}
 .participants .participant-list{row-gap:24px;column-gap:22px}
@@ -96,7 +100,7 @@
 @media(max-width:750px){
  .rhythm-design .split{grid-template-columns:1fr;gap:20px}.rhythm-design .split>div{display:block}.rhythm-design .word-stack{grid-template-columns:repeat(2,1fr);margin-top:20px}.rhythm-photo{aspect-ratio:1.65;max-height:280px;width:100%;border-radius:12px 50px 12px 50px;margin-right:0}
  .research-question .research-layout{grid-template-columns:1fr;gap:22px}.research-question .research-layout h2{font-size:2.4rem}.research-question .question-row{margin-top:25px}.research-question .question-row p{padding:0 8px;font-size:.78rem}.research-question .topic-list{justify-self:start;width:calc(100% - 24px);max-width:none;gap:9px}.research-question .topic-list p{min-height:58px;padding:10px 15px;font-size:.95rem}.research-question .topic-list p:nth-child(2){transform:translateX(12px)}.research-question .topic-list p:nth-child(3){transform:translateX(24px)}
- .deskresearch .split{grid-template-columns:1fr;gap:20px}.deskresearch .research-evidence{gap:14px}.deskresearch .research-evidence article{padding-top:13px}.deskresearch .research-evidence p{font-size:.82rem}.deskresearch .research-photo{aspect-ratio:1.7;max-height:260px;border-radius:14px}
+ .deskresearch .split{grid-template-columns:1fr;gap:24px}.deskresearch .split>div{max-width:none}.deskresearch h2{font-size:2.4rem;margin-bottom:28px}.deskresearch .research-evidence{gap:12px;margin-bottom:25px}.deskresearch .research-evidence article{min-height:0;padding:17px;border-top-width:2px}.deskresearch .research-evidence article:nth-child(2){transform:none}.deskresearch .research-evidence h3{margin-bottom:8px}.deskresearch .research-evidence p{font-size:.88rem}.deskresearch .lead{margin-top:0;padding:15px 18px;font-size:.95rem}.deskresearch .research-photo{aspect-ratio:1.7;max-height:260px;border-radius:14px}
  .participants .participant-group>h3{min-height:auto}.process-section .evidence-pair{grid-template-columns:1fr;gap:12px}.energy-quote .split{grid-template-columns:1fr;gap:20px}.energy-quote blockquote{font-size:1.2rem;padding:18px 20px}.energy-quote .photo{aspect-ratio:1.7;max-height:300px}
  .planning .split{grid-template-columns:1fr;gap:20px}.planning .contrast article{min-height:130px;padding:15px}.planning .contrast p{font-size:.85rem}.planning .photo{aspect-ratio:1.65;max-height:300px}
  .mobility .travel-line{grid-template-columns:1fr 1.45fr 1fr;gap:6px;margin-bottom:22px}.mobility .travel-line span,.mobility .travel-line span:nth-child(2){min-height:88px;font-size:1rem;padding:8px 4px;transform:none}.mobility .mobility-grid{gap:10px}.mobility .mobility-grid article{padding:12px}.mobility .mobility-grid p{font-size:.78rem}
